@@ -1,0 +1,9 @@
+1) Inside output/save_models create a directory with the same name of the <model_name>_<run_name> args you will set in the finetunning script
+
+2) Copy the model weights that will be used to start the model that will be finetuned to the created directory. Its name must be model-<epoch it was saved>
+    
+
+3) Change in the finetunning script the resume_iter param to the <epoch it was saved> value
+
+
+PS: This was a ugly solution for doing finetunning without customizing a lot the source code for now... 
