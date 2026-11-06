@@ -39,8 +39,8 @@ class LoggerX(object):
         ####### CODE ADD #######
         # Create CSV files to store training and testing logs
         os.makedirs(self.log_save_dir, exist_ok=True)
-        self._initialize_csv(self.train_log_file, ['epoch', 'train_loss'])
-        self._initialize_csv(self.validation_log_file, ['epoch', 'rmse', 'psnr', 'ssim'])
+        self._initialize_csv(self.train_log_file, ['iteration', 'train_loss'])
+        self._initialize_csv(self.validation_log_file, ['iteration', 'rmse', 'psnr', 'ssim'])
         ####### CODE ADD #######
 
     @property
