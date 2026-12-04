@@ -41,7 +41,7 @@ class TrainTask(object):
         parser.add_argument('--test_iter', type=int, default=150000,
                             help='number of epochs for test')
         parser.add_argument("--local_rank", type=int, default=0)
-        parser.add_argument("--mode", type=str, default='train')
+        parser.add_argument("--mode", type=str, default='train') # possible values train, test, finetune
         parser.add_argument('--wandb', action="store_true")
 
         # run_name and model_name
@@ -100,7 +100,7 @@ class TrainTask(object):
     def set_loader(self):
         opt = self.opt
 
-        if opt.mode == 'train':
+        if opt.mode == 'train' or opt.mode == 'finetune':
             train_dataset = dataset_dict['train'](
                 dataset=opt.train_dataset,
                 test_id=opt.test_id,

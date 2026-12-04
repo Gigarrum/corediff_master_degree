@@ -39,8 +39,8 @@ class LoggerX(object):
         ####### CODE ADD #######
         # Create CSV files to store training and testing logs
         os.makedirs(self.log_save_dir, exist_ok=True)
-        self._initialize_csv(self.train_log_file, ['epoch', 'train_loss'])
-        self._initialize_csv(self.validation_log_file, ['epoch', 'rmse', 'psnr', 'ssim'])
+        self._initialize_csv(self.train_log_file, ['iteration', 'train_loss'])
+        self._initialize_csv(self.validation_log_file, ['iteration', 'rmse', 'psnr', 'ssim'])
         ####### CODE ADD #######
 
     @property
@@ -86,7 +86,7 @@ class LoggerX(object):
             module_name = self.module_names[i]
             module = self.modules[i]
             torch.save(module.state_dict(), osp.join(self.models_save_dir, '{}-{}'.format(module_name, epoch)))
-
+    
     def load_checkpoints(self, epoch):
         for i in range(len(self.modules)):
             module_name = self.module_names[i]
